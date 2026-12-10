@@ -1,0 +1,896 @@
+{
+  "trained_at": "2026-11-07T08:54:09+00:00",
+  "n_students": 600,
+  "n_features": 14,
+  "features": [
+    "attendance_pct",
+    "avg_assessment_score",
+    "assignments_submitted_pct",
+    "late_submissions",
+    "projects_completed",
+    "project_quality_score",
+    "lms_logins_per_week",
+    "lms_hours_per_week",
+    "forum_posts",
+    "days_since_last_login",
+    "activity_mean",
+    "activity_trend",
+    "recent_drop",
+    "consistency"
+  ],
+  "feature_labels": {
+    "attendance_pct": "Attendance",
+    "avg_assessment_score": "Assessment average",
+    "assignments_submitted_pct": "Assignments submitted",
+    "late_submissions": "Late submissions",
+    "projects_completed": "Projects completed",
+    "project_quality_score": "Project quality",
+    "lms_logins_per_week": "LMS logins / week",
+    "lms_hours_per_week": "LMS hours / week",
+    "forum_posts": "Forum posts",
+    "days_since_last_login": "Days since last login",
+    "activity_mean": "Average weekly activity",
+    "activity_trend": "Activity trend (per week)",
+    "recent_drop": "Recent drop vs. early weeks",
+    "consistency": "Activity volatility"
+  },
+  "sklearn": "1.9.1",
+  "python": "3.12.3",
+  "performance": {
+    "task": "Predict final course score (0-100)",
+    "selected": "Ridge Regression",
+    "candidates": [
+      {
+        "model": "Ridge Regression",
+        "cv_rmse": 5.9398,
+        "cv_mae": 4.7738,
+        "cv_r2": 0.797
+      },
+      {
+        "model": "Gradient Boosting (tuned)",
+        "cv_rmse": 5.9749,
+        "cv_mae": 4.8023,
+        "cv_r2": 0.7983
+      },
+      {
+        "model": "Random Forest",
+        "cv_rmse": 6.1817,
+        "cv_mae": 4.9648,
+        "cv_r2": 0.7837
+      },
+      {
+        "model": "Gradient Boosting",
+        "cv_rmse": 6.2959,
+        "cv_mae": 5.0504,
+        "cv_r2": 0.7748
+      }
+    ],
+    "holdout": {
+      "rmse": 6.5934,
+      "mae": 5.2331,
+      "r2": 0.802
+    },
+    "baseline_rmse": 14.8231,
+    "importance": [
+      {
+        "feature": "avg_assessment_score",
+        "label": "Assessment average",
+        "importance": 5.4374
+      },
+      {
+        "feature": "projects_completed",
+        "label": "Projects completed",
+        "importance": 0.6878
+      },
+      {
+        "feature": "project_quality_score",
+        "label": "Project quality",
+        "importance": 0.4605
+      },
+      {
+        "feature": "activity_mean",
+        "label": "Average weekly activity",
+        "importance": 0.3379
+      },
+      {
+        "feature": "assignments_submitted_pct",
+        "label": "Assignments submitted",
+        "importance": 0.2925
+      },
+      {
+        "feature": "late_submissions",
+        "label": "Late submissions",
+        "importance": 0.2317
+      },
+      {
+        "feature": "attendance_pct",
+        "label": "Attendance",
+        "importance": 0.2302
+      },
+      {
+        "feature": "recent_drop",
+        "label": "Recent drop vs. early weeks",
+        "importance": 0.2149
+      },
+      {
+        "feature": "lms_logins_per_week",
+        "label": "LMS logins / week",
+        "importance": 0.101
+      },
+      {
+        "feature": "forum_posts",
+        "label": "Forum posts",
+        "importance": 0.0443
+      },
+      {
+        "feature": "lms_hours_per_week",
+        "label": "LMS hours / week",
+        "importance": 0.0233
+      },
+      {
+        "feature": "days_since_last_login",
+        "label": "Days since last login",
+        "importance": 0.0052
+      },
+      {
+        "feature": "consistency",
+        "label": "Activity volatility",
+        "importance": -0.0041
+      },
+      {
+        "feature": "activity_trend",
+        "label": "Activity trend (per week)",
+        "importance": -0.008
+      }
+    ],
+    "scatter": [
+      {
+        "actual": 35.4,
+        "predicted": 31.4
+      },
+      {
+        "actual": 70.4,
+        "predicted": 67.9
+      },
+      {
+        "actual": 42.6,
+        "predicted": 42.4
+      },
+      {
+        "actual": 63.6,
+        "predicted": 57.0
+      },
+      {
+        "actual": 62.3,
+        "predicted": 61.1
+      },
+      {
+        "actual": 55.3,
+        "predicted": 63.7
+      },
+      {
+        "actual": 45.9,
+        "predicted": 54.1
+      },
+      {
+        "actual": 69.0,
+        "predicted": 63.3
+      },
+      {
+        "actual": 43.7,
+        "predicted": 51.2
+      },
+      {
+        "actual": 37.2,
+        "predicted": 42.1
+      },
+      {
+        "actual": 51.3,
+        "predicted": 47.3
+      },
+      {
+        "actual": 38.1,
+        "predicted": 36.9
+      },
+      {
+        "actual": 53.1,
+        "predicted": 61.4
+      },
+      {
+        "actual": 83.7,
+        "predicted": 71.9
+      },
+      {
+        "actual": 70.6,
+        "predicted": 80.1
+      },
+      {
+        "actual": 77.4,
+        "predicted": 64.0
+      },
+      {
+        "actual": 73.5,
+        "predicted": 72.7
+      },
+      {
+        "actual": 54.5,
+        "predicted": 58.4
+      },
+      {
+        "actual": 60.7,
+        "predicted": 68.3
+      },
+      {
+        "actual": 56.4,
+        "predicted": 53.9
+      },
+      {
+        "actual": 65.0,
+        "predicted": 65.3
+      },
+      {
+        "actual": 63.7,
+        "predicted": 64.6
+      },
+      {
+        "actual": 63.0,
+        "predicted": 55.0
+      },
+      {
+        "actual": 75.3,
+        "predicted": 71.6
+      },
+      {
+        "actual": 59.1,
+        "predicted": 65.0
+      },
+      {
+        "actual": 55.9,
+        "predicted": 52.1
+      },
+      {
+        "actual": 58.3,
+        "predicted": 64.0
+      },
+      {
+        "actual": 49.2,
+        "predicted": 62.9
+      },
+      {
+        "actual": 62.0,
+        "predicted": 47.9
+      },
+      {
+        "actual": 30.4,
+        "predicted": 35.4
+      },
+      {
+        "actual": 72.3,
+        "predicted": 74.1
+      },
+      {
+        "actual": 56.8,
+        "predicted": 61.3
+      },
+      {
+        "actual": 35.3,
+        "predicted": 35.7
+      },
+      {
+        "actual": 54.5,
+        "predicted": 64.7
+      },
+      {
+        "actual": 76.3,
+        "predicted": 67.2
+      },
+      {
+        "actual": 62.6,
+        "predicted": 65.8
+      },
+      {
+        "actual": 61.9,
+        "predicted": 62.3
+      },
+      {
+        "actual": 62.6,
+        "predicted": 58.0
+      },
+      {
+        "actual": 59.9,
+        "predicted": 61.5
+      },
+      {
+        "actual": 52.5,
+        "predicted": 48.1
+      },
+      {
+        "actual": 37.5,
+        "predicted": 48.6
+      },
+      {
+        "actual": 41.7,
+        "predicted": 50.3
+      },
+      {
+        "actual": 63.2,
+        "predicted": 59.7
+      },
+      {
+        "actual": 45.5,
+        "predicted": 39.5
+      },
+      {
+        "actual": 53.3,
+        "predicted": 56.7
+      },
+      {
+        "actual": 49.9,
+        "predicted": 44.2
+      },
+      {
+        "actual": 70.4,
+        "predicted": 74.4
+      },
+      {
+        "actual": 67.3,
+        "predicted": 72.4
+      },
+      {
+        "actual": 83.9,
+        "predicted": 71.2
+      },
+      {
+        "actual": 54.7,
+        "predicted": 58.5
+      },
+      {
+        "actual": 56.0,
+        "predicted": 63.8
+      },
+      {
+        "actual": 80.3,
+        "predicted": 73.6
+      },
+      {
+        "actual": 56.4,
+        "predicted": 56.2
+      },
+      {
+        "actual": 69.5,
+        "predicted": 77.1
+      },
+      {
+        "actual": 63.1,
+        "predicted": 58.4
+      },
+      {
+        "actual": 47.2,
+        "predicted": 48.7
+      },
+      {
+        "actual": 96.1,
+        "predicted": 88.4
+      },
+      {
+        "actual": 66.3,
+        "predicted": 67.9
+      },
+      {
+        "actual": 74.7,
+        "predicted": 74.8
+      },
+      {
+        "actual": 79.7,
+        "predicted": 82.5
+      },
+      {
+        "actual": 69.9,
+        "predicted": 71.3
+      },
+      {
+        "actual": 49.0,
+        "predicted": 44.4
+      },
+      {
+        "actual": 54.7,
+        "predicted": 51.4
+      },
+      {
+        "actual": 54.7,
+        "predicted": 53.6
+      },
+      {
+        "actual": 88.4,
+        "predicted": 85.7
+      },
+      {
+        "actual": 66.3,
+        "predicted": 70.6
+      },
+      {
+        "actual": 68.5,
+        "predicted": 68.0
+      },
+      {
+        "actual": 53.9,
+        "predicted": 54.9
+      },
+      {
+        "actual": 24.4,
+        "predicted": 31.6
+      },
+      {
+        "actual": 67.6,
+        "predicted": 69.1
+      },
+      {
+        "actual": 61.8,
+        "predicted": 52.8
+      },
+      {
+        "actual": 48.4,
+        "predicted": 42.1
+      },
+      {
+        "actual": 50.3,
+        "predicted": 42.3
+      },
+      {
+        "actual": 80.4,
+        "predicted": 89.9
+      },
+      {
+        "actual": 56.1,
+        "predicted": 58.3
+      },
+      {
+        "actual": 84.9,
+        "predicted": 77.1
+      },
+      {
+        "actual": 57.4,
+        "predicted": 58.0
+      },
+      {
+        "actual": 46.7,
+        "predicted": 51.3
+      },
+      {
+        "actual": 61.7,
+        "predicted": 62.2
+      },
+      {
+        "actual": 56.3,
+        "predicted": 65.9
+      },
+      {
+        "actual": 74.8,
+        "predicted": 73.7
+      },
+      {
+        "actual": 55.0,
+        "predicted": 54.5
+      },
+      {
+        "actual": 44.8,
+        "predicted": 53.8
+      },
+      {
+        "actual": 60.1,
+        "predicted": 68.5
+      },
+      {
+        "actual": 76.4,
+        "predicted": 79.3
+      },
+      {
+        "actual": 45.3,
+        "predicted": 44.3
+      },
+      {
+        "actual": 74.4,
+        "predicted": 71.0
+      },
+      {
+        "actual": 38.4,
+        "predicted": 48.7
+      },
+      {
+        "actual": 79.5,
+        "predicted": 72.5
+      },
+      {
+        "actual": 48.1,
+        "predicted": 51.6
+      },
+      {
+        "actual": 43.3,
+        "predicted": 47.9
+      },
+      {
+        "actual": 97.3,
+        "predicted": 79.9
+      },
+      {
+        "actual": 53.9,
+        "predicted": 46.3
+      },
+      {
+        "actual": 50.3,
+        "predicted": 47.8
+      },
+      {
+        "actual": 52.4,
+        "predicted": 60.5
+      },
+      {
+        "actual": 71.8,
+        "predicted": 71.3
+      },
+      {
+        "actual": 75.1,
+        "predicted": 83.4
+      },
+      {
+        "actual": 69.7,
+        "predicted": 65.6
+      },
+      {
+        "actual": 81.2,
+        "predicted": 77.9
+      },
+      {
+        "actual": 55.3,
+        "predicted": 62.3
+      },
+      {
+        "actual": 67.6,
+        "predicted": 70.4
+      },
+      {
+        "actual": 78.3,
+        "predicted": 81.3
+      },
+      {
+        "actual": 67.3,
+        "predicted": 66.9
+      },
+      {
+        "actual": 56.4,
+        "predicted": 57.2
+      },
+      {
+        "actual": 26.5,
+        "predicted": 33.6
+      },
+      {
+        "actual": 81.2,
+        "predicted": 74.0
+      },
+      {
+        "actual": 55.7,
+        "predicted": 64.9
+      },
+      {
+        "actual": 84.0,
+        "predicted": 78.0
+      },
+      {
+        "actual": 60.4,
+        "predicted": 59.7
+      },
+      {
+        "actual": 23.4,
+        "predicted": 43.4
+      },
+      {
+        "actual": 69.9,
+        "predicted": 68.7
+      },
+      {
+        "actual": 78.5,
+        "predicted": 65.5
+      },
+      {
+        "actual": 70.7,
+        "predicted": 68.7
+      },
+      {
+        "actual": 69.2,
+        "predicted": 73.5
+      },
+      {
+        "actual": 80.3,
+        "predicted": 72.3
+      },
+      {
+        "actual": 75.1,
+        "predicted": 76.1
+      },
+      {
+        "actual": 84.9,
+        "predicted": 79.4
+      },
+      {
+        "actual": 83.1,
+        "predicted": 82.3
+      },
+      {
+        "actual": 53.0,
+        "predicted": 37.0
+      },
+      {
+        "actual": 72.5,
+        "predicted": 76.6
+      }
+    ]
+  },
+  "risk": {
+    "task": "Predict engagement risk (disengagement) - binary",
+    "selected": "Logistic Regression",
+    "positive_rate": 0.19,
+    "threshold": 0.12,
+    "candidates": [
+      {
+        "model": "Logistic Regression",
+        "cv_roc_auc": 0.9409,
+        "cv_pr_auc": 0.8225,
+        "cv_f1": 0.7018,
+        "cv_recall": 0.6485
+      },
+      {
+        "model": "Gradient Boosting (tuned)",
+        "cv_roc_auc": 0.9196,
+        "cv_pr_auc": 0.753,
+        "cv_f1": 0.6711,
+        "cv_recall": 0.5713
+      },
+      {
+        "model": "Random Forest",
+        "cv_roc_auc": 0.9143,
+        "cv_pr_auc": 0.7734,
+        "cv_f1": 0.6468,
+        "cv_recall": 0.5713
+      },
+      {
+        "model": "Gradient Boosting",
+        "cv_roc_auc": 0.907,
+        "cv_pr_auc": 0.7304,
+        "cv_f1": 0.6486,
+        "cv_recall": 0.5936
+      }
+    ],
+    "holdout": {
+      "roc_auc": 0.8897,
+      "pr_auc": 0.7268,
+      "precision": 0.4474,
+      "recall": 0.7391,
+      "f1": 0.5574
+    },
+    "confusion": {
+      "tn": 76,
+      "fp": 21,
+      "fn": 6,
+      "tp": 17
+    },
+    "roc": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.043
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.261
+      },
+      {
+        "fpr": 0.01,
+        "tpr": 0.261
+      },
+      {
+        "fpr": 0.01,
+        "tpr": 0.478
+      },
+      {
+        "fpr": 0.041,
+        "tpr": 0.478
+      },
+      {
+        "fpr": 0.041,
+        "tpr": 0.522
+      },
+      {
+        "fpr": 0.062,
+        "tpr": 0.522
+      },
+      {
+        "fpr": 0.062,
+        "tpr": 0.565
+      },
+      {
+        "fpr": 0.072,
+        "tpr": 0.565
+      },
+      {
+        "fpr": 0.072,
+        "tpr": 0.652
+      },
+      {
+        "fpr": 0.155,
+        "tpr": 0.652
+      },
+      {
+        "fpr": 0.155,
+        "tpr": 0.696
+      },
+      {
+        "fpr": 0.186,
+        "tpr": 0.696
+      },
+      {
+        "fpr": 0.186,
+        "tpr": 0.739
+      },
+      {
+        "fpr": 0.247,
+        "tpr": 0.739
+      },
+      {
+        "fpr": 0.247,
+        "tpr": 0.826
+      },
+      {
+        "fpr": 0.268,
+        "tpr": 0.826
+      },
+      {
+        "fpr": 0.268,
+        "tpr": 0.87
+      },
+      {
+        "fpr": 0.299,
+        "tpr": 0.87
+      },
+      {
+        "fpr": 0.299,
+        "tpr": 0.913
+      },
+      {
+        "fpr": 0.371,
+        "tpr": 0.913
+      },
+      {
+        "fpr": 0.371,
+        "tpr": 0.957
+      },
+      {
+        "fpr": 0.464,
+        "tpr": 0.957
+      },
+      {
+        "fpr": 0.464,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "importance": [
+      {
+        "feature": "activity_trend",
+        "label": "Activity trend (per week)",
+        "importance": 0.0368
+      },
+      {
+        "feature": "assignments_submitted_pct",
+        "label": "Assignments submitted",
+        "importance": 0.0314
+      },
+      {
+        "feature": "lms_hours_per_week",
+        "label": "LMS hours / week",
+        "importance": 0.0302
+      },
+      {
+        "feature": "attendance_pct",
+        "label": "Attendance",
+        "importance": 0.0185
+      },
+      {
+        "feature": "activity_mean",
+        "label": "Average weekly activity",
+        "importance": 0.0066
+      },
+      {
+        "feature": "avg_assessment_score",
+        "label": "Assessment average",
+        "importance": 0.0048
+      },
+      {
+        "feature": "recent_drop",
+        "label": "Recent drop vs. early weeks",
+        "importance": 0.003
+      },
+      {
+        "feature": "days_since_last_login",
+        "label": "Days since last login",
+        "importance": 0.0021
+      },
+      {
+        "feature": "project_quality_score",
+        "label": "Project quality",
+        "importance": 0.0008
+      },
+      {
+        "feature": "late_submissions",
+        "label": "Late submissions",
+        "importance": 0.0004
+      },
+      {
+        "feature": "forum_posts",
+        "label": "Forum posts",
+        "importance": 0.0002
+      },
+      {
+        "feature": "projects_completed",
+        "label": "Projects completed",
+        "importance": -0.0013
+      },
+      {
+        "feature": "consistency",
+        "label": "Activity volatility",
+        "importance": -0.0013
+      },
+      {
+        "feature": "lms_logins_per_week",
+        "label": "LMS logins / week",
+        "importance": -0.0035
+      }
+    ]
+  },
+  "segments": [
+    {
+      "segment": "Fading engagement",
+      "size": 84,
+      "avg_final_score": 63.5,
+      "at_risk_rate": 0.464
+    },
+    {
+      "segment": "High performers",
+      "size": 171,
+      "avg_final_score": 76.0,
+      "at_risk_rate": 0.012
+    },
+    {
+      "segment": "Needs intensive support",
+      "size": 135,
+      "avg_final_score": 45.4,
+      "at_risk_rate": 0.474
+    },
+    {
+      "segment": "Steady learners",
+      "size": 210,
+      "avg_final_score": 59.6,
+      "at_risk_rate": 0.043
+    }
+  ],
+  "placement": {
+    "task": "Validate the transparent readiness score against historical placement outcomes",
+    "roc_auc": 0.8329,
+    "calibration": {
+      "coef": 0.1036,
+      "intercept": -6.2165
+    },
+    "placed_rate_by_band": {
+      "Early stage": 0.118,
+      "Developing": 0.312,
+      "Almost ready": 0.684,
+      "Placement ready": 0.9
+    }
+  }
+}
