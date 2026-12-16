@@ -17,3 +17,6 @@ httpx>=0.26             # used by FastAPI TestClient
 pytest>=8.0
 # optional extra candidate model (auto-detected by app/ml/train.py):
 # xgboost>=2.0
+google-api-python-client>=2.120
+google-auth>=2.28
+google-auth-oauthlib>=1.2
