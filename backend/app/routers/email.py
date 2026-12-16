@@ -14,6 +14,7 @@ log = logging.getLogger("email_oauth")
 
 SCOPES = ["https://www.googleapis.com/auth/gmail.send"]
 STATE_COOKIE = "gmail_oauth_state"
+PKCE_COOKIE = "gmail_oauth_verifier"
 
 
 def create_oauth_flow(state=None):
@@ -35,6 +36,7 @@ def create_oauth_flow(state=None):
         scopes=SCOPES,
         redirect_uri=settings.GOOGLE_REDIRECT_URI,
         state=state,
+        autogenerate_code_verifier=True,
     )
 
 
@@ -55,6 +57,7 @@ def authorize(setup_key: str = Query(...)):
     )
 
     response = RedirectResponse(authorization_url)
+
     response.set_cookie(
         key=STATE_COOKIE,
         value=state,
@@ -63,6 +66,16 @@ def authorize(setup_key: str = Query(...)):
         samesite="lax",
         max_age=600,
     )
+
+    response.set_cookie(
+        key=PKCE_COOKIE,
+        value=flow.code_verifier,
+        httponly=True,
+        secure=True,
+        samesite="lax",
+        max_age=600,
+    )
+
     return response
 
 
@@ -77,14 +90,16 @@ def oauth_callback(
         raise HTTPException(400, "Google authorization was cancelled.")
 
     saved_state = request.cookies.get(STATE_COOKIE)
+    saved_verifier = request.cookies.get(PKCE_COOKIE)
 
-    if not code or not state or not saved_state:
-        raise HTTPException(400, "Missing OAuth authorization details.")
+    if not code or not state or not saved_state or not saved_verifier:
+        raise HTTPException(400, "Missing OAuth authorization details. Start again.")
 
     if not secrets.compare_digest(state, saved_state):
         raise HTTPException(400, "Invalid OAuth state. Start again.")
 
     flow = create_oauth_flow(state)
+    flow.code_verifier = saved_verifier
 
     try:
         flow.fetch_token(code=code)
@@ -103,11 +118,17 @@ def oauth_callback(
             "refresh_token": credentials.refresh_token,
             "instruction": "Copy this token directly into Render as GOOGLE_REFRESH_TOKEN. Never share it."
         })
+
         response.delete_cookie(STATE_COOKIE)
+        response.delete_cookie(PKCE_COOKIE)
+
         return response
 
     except HTTPException:
         raise
     except Exception:
         log.exception("Gmail OAuth callback failed.")
-        raise HTTPException(400, "Gmail authorization failed. Check OAuth configuration.")
+        raise HTTPException(
+            400,
+            "Gmail authorization failed. Check OAuth configuration."
+        )
