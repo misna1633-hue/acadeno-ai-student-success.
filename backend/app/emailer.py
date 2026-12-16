@@ -1,14 +1,19 @@
 
-"""E-mail outbox with retry.
+"""Email outbox with retry.
 
-Backends: console (development) and smtp.
+Backends: console (development) and Gmail API.
 Emails contain activation links, never passwords.
 """
 
+import base64
 import logging
-import smtplib
+import os
 from datetime import datetime
 from email.message import EmailMessage
+
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -20,6 +25,10 @@ log = logging.getLogger("emailer")
 
 RESERVED_TLDS = {"demo", "test", "example", "invalid", "localhost", "local"}
 RESERVED_DOMAINS = {"example.com", "example.org", "example.net"}
+
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "")
+GOOGLE_REFRESH_TOKEN = os.getenv("GOOGLE_REFRESH_TOKEN", "")
 
 
 class Undeliverable(Exception):
@@ -56,33 +65,48 @@ def queue_email(
     return row
 
 
-def _connect():
-    """Connect to SMTP using SSL or STARTTLS."""
-    if int(settings.SMTP_PORT) == 465:
-        return smtplib.SMTP_SSL(
-            settings.SMTP_HOST,
-            int(settings.SMTP_PORT),
-            timeout=20,
+def _gmail_configured() -> bool:
+    return bool(
+        GOOGLE_CLIENT_ID
+        and GOOGLE_CLIENT_SECRET
+        and GOOGLE_REFRESH_TOKEN
+        and settings.SMTP_FROM
+    )
+
+
+def _get_gmail_service():
+    """Create an authenticated Gmail API service."""
+
+    if not _gmail_configured():
+        raise RuntimeError(
+            "Gmail API configuration is incomplete. "
+            "Check GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, "
+            "GOOGLE_REFRESH_TOKEN and SMTP_FROM."
         )
 
-    server = smtplib.SMTP(
-        settings.SMTP_HOST,
-        int(settings.SMTP_PORT),
-        timeout=20,
+    credentials = Credentials(
+        token=None,
+        refresh_token=GOOGLE_REFRESH_TOKEN,
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=GOOGLE_CLIENT_ID,
+        client_secret=GOOGLE_CLIENT_SECRET,
+        scopes=["https://www.googleapis.com/auth/gmail.send"],
     )
-    server.ehlo()
 
-    if server.has_extn("starttls"):
-        server.starttls()
-        server.ehlo()
+    credentials.refresh(Request())
 
-    return server
+    return build(
+        "gmail",
+        "v1",
+        credentials=credentials,
+        cache_discovery=False,
+    )
 
 
 def mail_status() -> dict:
     real = (
-        settings.EMAIL_BACKEND == "smtp"
-        and bool(settings.SMTP_HOST)
+        settings.EMAIL_BACKEND == "gmail"
+        and _gmail_configured()
     )
 
     return {
@@ -92,13 +116,14 @@ def mail_status() -> dict:
         "problem": (
             None
             if real
-            else "SMTP configuration is incomplete"
+            else "Gmail API configuration is incomplete"
         ),
     }
 
 
 def send_test(to: str) -> None:
     """Send an immediate test email."""
+
     row = EmailOutbox(
         to_email=to,
         subject="Acadeno AI test email",
@@ -106,16 +131,18 @@ def send_test(to: str) -> None:
     )
 
     if not mail_status()["real"]:
-        raise RuntimeError("SMTP is not configured correctly.")
+        raise RuntimeError("Gmail API is not configured correctly.")
 
     _send(row)
     log.info("Test email sent successfully to %s", to)
 
 
 def _send(row: EmailOutbox):
-    if settings.EMAIL_BACKEND != "smtp":
+    """Send an email using Gmail API."""
+
+    if settings.EMAIL_BACKEND != "gmail":
         raise RuntimeError(
-            "EMAIL_BACKEND is not configured for SMTP."
+            "EMAIL_BACKEND must be set to gmail."
         )
 
     if is_undeliverable(row.to_email):
@@ -123,26 +150,22 @@ def _send(row: EmailOutbox):
             "Recipient address is a reserved demo/example address."
         )
 
-    if not settings.SMTP_HOST:
-        raise RuntimeError("SMTP_HOST is not configured.")
-
-    if not settings.SMTP_FROM:
-        raise RuntimeError("SMTP_FROM is not configured.")
-
     message = EmailMessage()
     message["From"] = settings.SMTP_FROM
     message["To"] = row.to_email
     message["Subject"] = row.subject
     message.set_content(row.body)
 
-    with _connect() as server:
-        if settings.SMTP_USER:
-            server.login(
-                settings.SMTP_USER,
-                settings.SMTP_PASSWORD,
-            )
+    encoded_message = base64.urlsafe_b64encode(
+        message.as_bytes()
+    ).decode("utf-8")
 
-        server.send_message(message)
+    service = _get_gmail_service()
+
+    service.users().messages().send(
+        userId="me",
+        body={"raw": encoded_message},
+    ).execute()
 
 
 def deliver_pending(db: Session, limit: int = 100) -> dict:
